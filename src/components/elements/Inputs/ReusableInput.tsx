@@ -15,6 +15,7 @@ interface ReusableInputProps {
   isRequired?: boolean;
   hideLabel?: boolean;
   icon?: React.ReactNode;
+  autoComplete?: string;
 }
 
 export default function ReusableInput({
@@ -29,6 +30,7 @@ export default function ReusableInput({
   isRequired = false,
   hideLabel = false,
   icon,
+  autoComplete,
 }: ReusableInputProps) {
   const [toggleType, setToggleType] = useState<boolean>(false);
   const Icon = toggleType ? Eye : EyeOff;
@@ -61,6 +63,7 @@ export default function ReusableInput({
             onChange={onChange}
             value={value}
             required={isRequired}
+            autoComplete={autoComplete || "new-password"}
           />
           <Icon
             color={`#${error ? "fa8080" : "f2f2f2"}`}
@@ -81,6 +84,7 @@ export default function ReusableInput({
             onChange={onChange}
             value={value}
             required={isRequired}
+            autoComplete={autoComplete || (type === "email" ? "email" : type === "tel" ? "tel" : "off")}
           />
           {error && (
             <CircleAlert
