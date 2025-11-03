@@ -1,15 +1,15 @@
 import { ChevronRight } from "lucide-react";
 import CrewCard from "./Card/CrewCard";
-import { User } from "@/interfaces/publication";
+import { UserInterface } from "@/interfaces/publication";
 
-export default function CrewContainer({ users } : { users: User[] }) {
+export default function CrewContainer({ users }: { users: UserInterface[] }) {
   return (
     <div className="flex flex-col w-full gap-4">
-        <div className="flex place-content-between">
-            <h1>Mis grupos Crew</h1>
-            <ChevronRight />
-        </div>
-        <CrewCard users={users} />
+      <div className="flex place-content-between">
+        <h1>Mis grupos Crew</h1>
+        <ChevronRight />
+      </div>
+      <CrewCard users={users} />
     </div>
-  )
+  );
 }

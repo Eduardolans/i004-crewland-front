@@ -1,10 +1,9 @@
 'use client'
-import React, { useState, useContext } from 'react'
+import React, { useState } from 'react'
 
 import { Car, Building, Users, CirclePlus } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import AddUserModal from '../Profile/AddUserModal'
-import { chats } from '@/json/historial'
 
 interface HeaderProps {
     festivalName?: string;

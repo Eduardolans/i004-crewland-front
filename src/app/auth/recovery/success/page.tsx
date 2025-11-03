@@ -8,10 +8,16 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 export default function SuccessPage() {
-  const [email, setEmail] = useState(
-    () => localStorage.getItem('recoveryEmail') || ''
-  )
+  const [email, setEmail] = useState('')
   const [timeLeft, setTimeLeft] = useState(120)
+
+  // Cargar email desde localStorage solo en el cliente
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const recoveryEmail = localStorage.getItem('recoveryEmail') || ''
+      setEmail(recoveryEmail)
+    }
+  }, [])
 
   const formatTime = (seconds: number) => {
     const hours = Math.floor(seconds / 3600)

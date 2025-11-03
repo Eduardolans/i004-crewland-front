@@ -7,6 +7,20 @@ import { getFestivalById } from '@/services/festivalById'
 import Container from '@/components/elements/Container/Container'
 import NavTitle from '@/components/elements/headers/NavTitle'
 import GroupSection from '@/components/elements/Profile/GroupSection'
+import { publicationInterface } from '@/interfaces/publication'
+import { FestivalInterface } from '@/interfaces/user'
+
+interface PublicationsResponse {
+  data: {
+    data: publicationInterface[];
+  };
+}
+
+interface FestivalResponse {
+  data: {
+    data: FestivalInterface;
+  };
+}
 
 export default function Historial() {
     const profileContext = useContext(ProfileContext)
@@ -16,15 +30,15 @@ export default function Historial() {
             const fetchData = async () => {
                 const { id, token } = await getSession()
 
-                const publicationsResponse = await getAllPublications(token)
+                const publicationsResponse = (await getAllPublications(token)) as PublicationsResponse
                 const allPublications = publicationsResponse.data.data
 
-                const filteredPublications = allPublications.filter((publication: any) => publication.userId === id)
+                const filteredPublications = allPublications.filter((publication: publicationInterface) => publication.userId === id)
                 //console.log(`filteredPublications: ${JSON.stringify(filteredPublications, null, 2)}`)
-                const festivalPromises = filteredPublications.map(async (publication: any) => {
+                const festivalPromises = filteredPublications.map(async (publication: publicationInterface) => {
                     if (publication.festivalId) {
                         try {
-                            const festivalResponse = await getFestivalById(token, publication.festivalId)
+                            const festivalResponse = (await getFestivalById(token, publication.festivalId)) as FestivalResponse
                             return { festivalId: publication.festivalId, festival: festivalResponse.data.data }
                         } catch (error) {
                             console.error(`Error fetching festival for festivalId ${publication.festivalId}:`, error)
@@ -35,11 +49,11 @@ export default function Historial() {
                 })
 
                 const festivalData = await Promise.all(festivalPromises)
-                const festivalMap = festivalData.reduce((acc: any, item: any) => {
+                const festivalMap = festivalData.reduce((acc: Record<string, FestivalInterface>, item) => {
                     if (item && item.festivalId) {
                         acc[item.festivalId] = item.festival
                     }
-                    console.log(`festivalid: ${item.festivalId}}`)
+                    console.log(`festivalid: ${item?.festivalId}}`)
                     return acc
                 }, {})
 
@@ -54,6 +68,7 @@ export default function Historial() {
 
             fetchData()
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
 
