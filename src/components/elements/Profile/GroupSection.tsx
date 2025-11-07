@@ -19,10 +19,8 @@ const GroupSection: React.FC<GroupSectionProps> = ({
 }) => {
   const pathname = usePathname();
   const context = useContext(ProfileContext) as ProfileContextInterface;
-  const { publications, festivals } = context?.dataProfile || {
-    publications: [] as unknown[],
-    festivals: {},
-  };
+  const publications = context?.dataProfile?.publications || [];
+  const festivals = context?.dataProfile?.festivals || {};
   const userPhotos = [
     "/users/01.png",
     "/users/02.png",
@@ -42,9 +40,7 @@ const GroupSection: React.FC<GroupSectionProps> = ({
 
   return (
     <section className="flex flex-col w-full border-b-[1px] border-gray-200 gap-2 pb-4">
-      {publications &&
-        festivals &&
-        publications.length > 0 &&
+      {publications.length > 0 &&
         publications.map((publication: unknown, index: number) => {
           const pub = publication as publicationInterface;
           const festival = festivals[pub.festivalId] as FestivalInterface; // Obtener el festival relacionado con la publicación
